@@ -311,8 +311,8 @@ a {
 /* ---------- Links ---------- */
 .links {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.5rem, 2vw, 0.75rem);
 }
 
 .link {
@@ -391,7 +391,6 @@ a {
 .link--youtube { --brand: #ff0000; }
 .link--twitch  { --brand: #9146ff; }
 .link--medal   { --brand: #ffb800; }
-.link--github  { --brand: #f2f2f5; }
 
 /* ---------- Setup ---------- */
 .setup {
@@ -674,10 +673,6 @@ a {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 640px) {
-    .links {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .setup {
         grid-template-columns: 1fr;
     }
@@ -704,6 +699,11 @@ a {
 }
 
 @media (max-width: 360px) {
+    .link {
+        padding-inline: 0.4rem;
+        font-size: 0.875rem;
+    }
+
     .nav__list {
         gap: 0;
     }
