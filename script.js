@@ -288,7 +288,7 @@
     const LIVE_CACHE_MS = 2 * 60 * 1000;
 
     // Clave de la YouTube Data API v3. Es pública por diseño: restríngela en Google Cloud
-    // a "Sitios web: exanime.site/*" y a la API "YouTube Data API v3". Vacía = YouTube desactivado.
+    // a "Sitios web: exanime.site/* y www.exanime.site/*" y a la API "YouTube Data API v3". Vacía = YouTube desactivado.
     const YOUTUBE_API_KEY = '';
     const YOUTUBE_HANDLE = 'exanime02';
     const TWITCH_USER = 'exanime02';
