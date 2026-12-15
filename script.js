@@ -4,15 +4,56 @@
     /* ---------- Tabs accesibles (ratón, teclado y lector de pantalla) ---------- */
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 
+    const tablist = document.querySelector('[role="tablist"]');
+    let indicator = null;
+
+    if (tablist) {
+        indicator = document.createElement('span');
+        indicator.className = 'tabs__indicator';
+        indicator.setAttribute('aria-hidden', 'true');
+        tablist.appendChild(indicator);
+        tablist.classList.add('tabs--animated');
+    }
+
+    const moveIndicator = (tab) => {
+        if (!indicator) return;
+        indicator.style.setProperty('--indicator-x', tab.offsetLeft + 'px');
+        indicator.style.setProperty('--indicator-width', tab.offsetWidth + 'px');
+    };
+
+    let currentIndex = -1;
+
     const selectTab = (tab, focus = false) => {
+        const newIndex = tabs.indexOf(tab);
+        const direction = currentIndex === -1 ? 0 : Math.sign(newIndex - currentIndex);
+
         tabs.forEach((t) => {
             const selected = t === tab;
+            const panel = document.getElementById(t.getAttribute('aria-controls'));
             t.setAttribute('aria-selected', String(selected));
             t.tabIndex = selected ? 0 : -1;
-            document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+
+            if (selected && newIndex !== currentIndex && currentIndex !== -1) {
+                panel.style.setProperty('--panel-from', direction * 24 + 'px');
+                panel.classList.remove('is-entering');
+                void panel.offsetWidth; // reinicia la animación
+                panel.classList.add('is-entering');
+            }
+            panel.hidden = !selected;
         });
+
+        currentIndex = newIndex;
+        moveIndicator(tab);
         if (focus) tab.focus();
     };
+
+    document.querySelectorAll('.panel').forEach((panel) => {
+        panel.addEventListener('animationend', () => panel.classList.remove('is-entering'));
+    });
+
+    window.addEventListener('resize', () => {
+        if (currentIndex >= 0) moveIndicator(tabs[currentIndex]);
+    });
 
     tabs.forEach((tab, i) => {
         tab.addEventListener('click', () => selectTab(tab));
@@ -26,6 +67,7 @@
 
     if (tabs.length) {
         selectTab(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+        requestAnimationFrame(() => requestAnimationFrame(() => tablist && tablist.classList.add('tabs--ready')));
     }
 
     /* ---------- Copiar códigos de mira ---------- */
@@ -111,7 +153,11 @@
                 lockedId = id;
                 setActive(id);
                 clearTimeout(lockTimer);
-                lockTimer = setTimeout(() => { lockedId = null; updateActive(); }, 900);
+                lockTimer = setTimeout(() => {
+                    lockedId = null;
+                    lastY = window.scrollY;
+                    updateActive();
+                }, 900);
             }
 
             try {
@@ -142,15 +188,51 @@
         setActive(current);
     };
 
+    /* Ocultar el menú al bajar y mostrarlo al subir un poco */
+    const hero = document.querySelector('.hero');
+    let lastY = window.scrollY;
+
+    const setNavHidden = (hidden) => {
+        if (nav) nav.classList.toggle('nav--hidden', hidden);
+    };
+
+    const updateNavVisibility = () => {
+        const y = window.scrollY;
+        const delta = y - lastY;
+        const pastHero = hero ? y > hero.offsetTop + hero.offsetHeight : y > 200;
+
+        if (!pastHero || lockedId || (nav && nav.contains(document.activeElement))) {
+            setNavHidden(false);
+        } else if (delta > 8) {
+            setNavHidden(true);
+        } else if (delta < -8) {
+            setNavHidden(false);
+        }
+        if (Math.abs(delta) > 8 || !pastHero) lastY = y;
+    };
+
+    if (nav) {
+        nav.addEventListener('focusin', () => setNavHidden(false));
+    }
+
     let ticking = false;
     const onScroll = () => {
         if (ticking) return;
         ticking = true;
-        requestAnimationFrame(() => { ticking = false; updateActive(); });
+        requestAnimationFrame(() => {
+            ticking = false;
+            updateActive();
+            updateNavVisibility();
+        });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
-    window.addEventListener('scrollend', () => { lockedId = null; updateActive(); });
+    window.addEventListener('scrollend', () => {
+        if (!lockedId) return;
+        lockedId = null;
+        lastY = window.scrollY;
+        updateActive();
+    });
     updateActive();
 
     // Si se entra con un #ancla en la URL, ajustar por el menú fijo
