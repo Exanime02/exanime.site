@@ -1,333 +1,234 @@
-<html lang="es"><head>
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exánime</title>
-    <link rel="icon" type="image/webp" href="images/academia-valorant.webp">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exánime · Valorant, setup y redes</title>
+    <meta name="description" content="Exánime: jugador de Valorant (Immortal 1) desde España. Redes, gaming setup y configuración completa de Valorant.">
+    <meta name="theme-color" content="#0b0b0f">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Exánime">
+    <meta property="og:description" content="Ranks, redes, gaming setup y settings de Valorant.">
+    <meta property="og:url" content="https://exanime.site/">
+    <meta property="og:image" content="https://exanime.site/images/banner.webp">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="canonical" href="https://exanime.site/">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preload" as="image" href="images/banner.webp" fetchpriority="high">
     <link rel="stylesheet" href="styles.css">
-<style type="text/css" id="operaUserStyle"></style></head>
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script src="script.js" defer></script>
+</head>
 <body>
-    <div class="container">
-        <header class="profile-header">
-            <div class="profile-banner">
-                <img src="images\banner.png" alt="Banner">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <div class="page">
+        <header class="hero" id="inicio">
+            <div class="hero__banner">
+                <img src="images/banner.webp" alt="" width="1500" height="500" fetchpriority="high">
             </div>
-            <div class="profile-avatar">
-                <img src="images\avatar.jpg" alt="Avatar Exánime">
+            <div class="hero__body">
+                <img class="hero__avatar" src="images/avatar.webp" alt="Avatar de Exánime" width="400" height="400">
+                <h1 class="hero__name">
+                    <img src="images/Exanime.png" alt="Exánime" width="404" height="117">
+                </h1>
+                <p class="hero__location">
+                    <img src="images/es.webp" alt="" width="24" height="16"> España
+                </p>
             </div>
-            <h1 class="profile-name">
-                <img src="images\Exanime.png" alt="Exánime" width="20%">
-            </h1>
-            <p class="profile-location"><img src="images\es.jpg" alt="Spain" style="width: 20px; height: 13px; vertical-align: middle;"> Spain</p>
-            <nav class="profile-nav">
-                <a href="#ranks">Ranks</a>
-                <a href="#links">Links</a>
-                <a href="#gaming-setup">Gaming Setup</a>
-                <a href="#settings-valorant">Settings Valorant</a>
-            </nav>
         </header>
 
-        <main class="profile-content">
-            <section id="ranks" class="section">
-                <h2>Ranks</h2>
-                <div class="ranks-grid">
-                    <a href="https://tracker.gg/valorant/profile/riot/Ex%C3%A1nime%23KING" class="link-card" target="_blank">
-                        <img src="images\Immortal-1.webp" alt="Immortal 1" class="link-icon">
-                        <div class="link-text">
-                            <span class="link-title">VALORANT</span>
-                            <span class="link-title">Immortal 1</span>
-                        </div>
-                    </a>
-                </div>
+        <nav class="nav" aria-label="Secciones">
+            <ul class="nav__list">
+                <li><a href="#ranks">Ranks</a></li>
+                <li><a href="#links">Links</a></li>
+                <li><a href="#gaming-setup">Setup</a></li>
+                <li><a href="#settings-valorant">Settings</a></li>
+            </ul>
+        </nav>
+
+        <main id="contenido" class="content">
+            <section id="ranks" class="card" aria-labelledby="ranks-title">
+                <h2 id="ranks-title" class="card__title">Ranks</h2>
+                <a class="rank" href="https://tracker.gg/valorant/profile/riot/Ex%C3%A1nime%23KING" target="_blank" rel="noopener noreferrer">
+                    <img class="rank__icon" src="images/Immortal-1.webp" alt="" width="256" height="256" loading="lazy">
+                    <span class="rank__text">
+                        <span class="rank__game">Valorant</span>
+                        <span class="rank__tier">Immortal 1</span>
+                        <span class="rank__meta">Ver perfil en tracker.gg <span aria-hidden="true">↗</span></span>
+                    </span>
+                </a>
             </section>
 
-            <section id="links" class="section">
-                <h2>Links</h2>
-                <div class="links-grid">
-                    <a href="https://www.youtube.com/@exanime02" class="link-card" target="_blank">
-                        <img src="images\youtube.png" alt="YouTube" class="link-icon">
-                        <div class="link-text">
-                            <span class="link-title">Youtube</span>
-                        </div>
-                    </a>
-                    <a href="https://www.twitch.tv/exanime02" class="link-card" target="_blank">
-                        <img src="images\twitch.png" alt="Twitch" class="link-icon">
-                        <div class="link-text">
-                            <span class="link-title">Twitch</span>
-                        </div>
-                    </a>
-                    <a href="https://medal.tv/u/Exanime" class="link-card" target="_blank">
-                        <img src="images\medal.png" alt="Medal" class="link-icon">
-                        <div class="link-text">
-                            <span class="link-title">Medal</span>
-                        </div>
-                    </a>
-                    <a href="https://github.com/Exanime02" class="link-card" target="_blank">
-                        <img src="images\github.png" alt="GitHub" class="link-icon">
-                        <div class="link-text">
-                            <span class="link-title">GitHub</span>
-                        </div>
-                    </a>
-                </div>
+            <section id="links" class="card" aria-labelledby="links-title">
+                <h2 id="links-title" class="card__title">Links</h2>
+                <ul class="links">
+                    <li>
+                        <a class="link link--youtube" href="https://www.youtube.com/@exanime02" target="_blank" rel="noopener noreferrer">
+                            <img src="images/youtube.png" alt="" width="512" height="512" loading="lazy">
+                            <span>YouTube</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="link link--twitch" href="https://www.twitch.tv/exanime02" target="_blank" rel="noopener noreferrer">
+                            <img src="images/twitch.png" alt="" width="512" height="512" loading="lazy">
+                            <span>Twitch</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="link link--medal" href="https://medal.tv/u/Exanime" target="_blank" rel="noopener noreferrer">
+                            <img src="images/medal.png" alt="" width="256" height="256" loading="lazy">
+                            <span>Medal</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="link link--github" href="https://github.com/Exanime02" target="_blank" rel="noopener noreferrer">
+                            <img src="images/github.png" alt="" width="512" height="512" loading="lazy">
+                            <span>GitHub</span>
+                        </a>
+                    </li>
+                </ul>
             </section>
 
-            <section id="gaming-setup" class="section">
-                <h2>Gaming Setup</h2>
-                <div class="setup-grid">
-                    <div class="setup-item">
-                        <span class="setup-label">Components</span>
-                        <span class="setup-value">RTX 4090 | I9 14900K | RAM 64GB</span>
+            <section id="gaming-setup" class="card" aria-labelledby="setup-title">
+                <h2 id="setup-title" class="card__title">Gaming Setup</h2>
+                <dl class="setup">
+                    <div class="setup__item setup__item--wide">
+                        <dt>Components</dt>
+                        <dd>RTX 4090 · i9 14900K · 64 GB RAM</dd>
                     </div>
-                    <div class="setup-item">
-                        <span class="setup-label">Headset</span>
-                        <span class="setup-value"><a href="https://eu.sennheiser-hearing.com/products/hd-560s" target="_blank">Sennheiser HD 560S</a></span>
+                    <div class="setup__item">
+                        <dt>Headset</dt>
+                        <dd><a href="https://eu.sennheiser-hearing.com/products/hd-560s" target="_blank" rel="noopener noreferrer">Sennheiser HD 560S</a></dd>
                     </div>
-                    <div class="setup-item">
-                        <span class="setup-label">Microphone</span>
-                        <span class="setup-value"><a href="https://www.razer.com/streaming-microphones/razer-seiren-v3-chroma" target="_blank">Razer Seiren V3 Chroma</a></span>
+                    <div class="setup__item">
+                        <dt>Microphone</dt>
+                        <dd><a href="https://www.razer.com/streaming-microphones/razer-seiren-v3-chroma" target="_blank" rel="noopener noreferrer">Razer Seiren V3 Chroma</a></dd>
                     </div>
-                    <div class="setup-item">
-                        <span class="setup-label">Mouse</span>
-                        <span class="setup-value"><a href="https://www.razer.com/gaming-mice/razer-viper-v4-pro" target="_blank">Razer Viper V4 Pro</a></span>
+                    <div class="setup__item">
+                        <dt>Mouse</dt>
+                        <dd><a href="https://www.razer.com/gaming-mice/razer-viper-v4-pro" target="_blank" rel="noopener noreferrer">Razer Viper V4 Pro</a></dd>
                     </div>
-                    <div class="setup-item">
-                        <span class="setup-label">Keyboard</span>
-                        <span class="setup-value"><a href="https://www.razer.com/gaming-keyboards/razer-huntsman-mini" target="_blank">Razer Huntsman Mini</a></span>
+                    <div class="setup__item">
+                        <dt>Keyboard</dt>
+                        <dd><a href="https://www.razer.com/gaming-keyboards/razer-huntsman-mini" target="_blank" rel="noopener noreferrer">Razer Huntsman Mini</a></dd>
                     </div>
-                    <div class="setup-item">
-                        <span class="setup-label">Monitor</span>
-                        <span class="setup-value">AOC Freesync Premium - 24" 240hz</span>
+                    <div class="setup__item setup__item--wide">
+                        <dt>Monitor</dt>
+                        <dd>AOC FreeSync Premium · 24" 240 Hz</dd>
                     </div>
-                </div>
+                </dl>
             </section>
 
-            <section id="settings-valorant" class="section">
-                <h2>Settings Valorant</h2>
-                <div class="settings-tabs">
-                    <button class="tab-btn active" data-tab="config">Config</button>
-                    <button class="tab-btn" data-tab="graphics">Graphics</button>
-                    <button class="tab-btn" data-tab="monitor">Monitor</button>
+            <section id="settings-valorant" class="card" aria-labelledby="settings-title">
+                <h2 id="settings-title" class="card__title">Settings Valorant</h2>
+
+                <div class="tabs" role="tablist" aria-label="Categorías de settings">
+                    <button class="tabs__btn" role="tab" id="tab-config" aria-controls="panel-config" aria-selected="true">Config</button>
+                    <button class="tabs__btn" role="tab" id="tab-graphics" aria-controls="panel-graphics" aria-selected="false" tabindex="-1">Graphics</button>
+                    <button class="tabs__btn" role="tab" id="tab-monitor" aria-controls="panel-monitor" aria-selected="false" tabindex="-1">Monitor</button>
                 </div>
 
-                <div class="settings-content">
-                    <div class="tab-content active" id="config">
-                        <h3>· Mouse</h3>
-                        <div class="setting-item">
-                            <span class="setting-label">DPI</span>
-                            <span class="setting-value">1200</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Sensitivity</span>
-                            <span class="setting-value">0.4</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Scoped Sensitivity</span>
-                            <span class="setting-value">1</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Hz</span>
-                            <span class="setting-value">8000</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Raw Input Buffer</span>
-                            <span class="setting-value">Off</span>
-                        </div>
+                <div class="panel" role="tabpanel" id="panel-config" aria-labelledby="tab-config" tabindex="0">
+                    <h3 class="panel__title">Mouse</h3>
+                    <dl class="settings">
+                        <div><dt>DPI</dt><dd>1200</dd></div>
+                        <div><dt>Sensitivity</dt><dd>0.4</dd></div>
+                        <div><dt>Scoped Sensitivity</dt><dd>1</dd></div>
+                        <div><dt>Polling rate</dt><dd>8000 Hz</dd></div>
+                        <div><dt>Raw Input Buffer</dt><dd>Off</dd></div>
+                    </dl>
 
-                        <h3>· Crosshair</h3>
-                        <div class="setting-item">
-                            <span class="setting-label">Crosshair Code ·</span>
-                            <span class="setting-value">0;s;1;P;u;000000FF;o;1;d;1;z;1;f;0;0b;0;1b;0;S;c;0;s;0.3;o;0.4</span>
+                    <h3 class="panel__title">Crosshair</h3>
+                    <div class="crosshairs">
+                        <div class="code">
+                            <span class="code__label">Punto ·</span>
+                            <code class="code__value" id="xhair-dot">0;s;1;P;u;000000FF;o;1;d;1;z;1;f;0;0b;0;1b;0;S;c;0;s;0.3;o;0.4</code>
+                            <button class="code__copy" type="button" data-copy="xhair-dot">Copiar</button>
                         </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Crosshair Code +</span>
-                            <span class="setting-value">0;c;1;s;1;P;u;0000FFFF;o;1;f;0;s;0;0t;1;0l;2;0v;2;0o;2;0a;1;0f;0;1b;0;S;c;0;t;0000FFFF;s;0.3;o;0.4</span>
-                        </div>
-
-                        <h3>· Map</h3>
-                        <div class="setting-item">
-                            <span class="setting-label">Rotate</span>
-                            <span class="setting-value">Fixed</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Fixed Orientation</span>
-                            <span class="setting-value">Based On Side</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Keep Player Centered</span>
-                            <span class="setting-value">Off</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Minimap Size</span>
-                            <span class="setting-value">1</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Minimap Zoom</span>
-                            <span class="setting-value">0.9</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Minimap Vision Cones</span>
-                            <span class="setting-value">On</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Map Region Names</span>
-                            <span class="setting-value">Always</span>
+                        <div class="code">
+                            <span class="code__label">Cruz +</span>
+                            <code class="code__value" id="xhair-cross">0;c;1;s;1;P;u;0000FFFF;o;1;f;0;s;0;0t;1;0l;2;0v;2;0o;2;0a;1;0f;0;1b;0;S;c;0;t;0000FFFF;s;0.3;o;0.4</code>
+                            <button class="code__copy" type="button" data-copy="xhair-cross">Copiar</button>
                         </div>
                     </div>
-                    <div class="tab-content" id="graphics">
-                        <h3>· Display</h3>
-                        <div class="setting-item">
-                            <span class="setting-label">Resolution</span>
-                            <span class="setting-value">1920x1080</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Display Mode</span>
-                            <span class="setting-value">Windowed Fullscreen</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Aspect Ratio</span>
-                            <span class="setting-value">16:9</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Aspect Ratio Method</span>
-                            <span class="setting-value">Letterbox</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Enemy Highlight Color</span>
-                            <span class="setting-value">Red</span>
-                        </div>
 
-                        <h3>· Performance</h3>
-                        <div class="setting-item">
-                            <span class="setting-label">Multithreaded Rendering</span>
-                            <span class="setting-value">On</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Material Quality</span>
-                            <span class="setting-value">Med</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Texture Quality</span>
-                            <span class="setting-value">Med</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Detail Quality</span>
-                            <span class="setting-value">Med</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Ui Quality</span>
-                            <span class="setting-value">Med</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Vignette</span>
-                            <span class="setting-value">Off</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">VSync</span>
-                            <span class="setting-value">Off</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">NVIDIA Reflex Low Latency</span>
-                            <span class="setting-value">On + Boost</span>
-                        </div>
-
-                        <h3>· Quality</h3>
-                        <div class="setting-item">
-                            <span class="setting-label">Anti-Aliasing</span>
-                            <span class="setting-value">None</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Anisotropic Filtering</span>
-                            <span class="setting-value">4x</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Improve Clarity</span>
-                            <span class="setting-value">Off</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Experimental Sharpening</span>
-                            <span class="setting-value">Off</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Bloom</span>
-                            <span class="setting-value">On</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Distortion</span>
-                            <span class="setting-value">On</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Cast Shadows</span>
-                            <span class="setting-value">Off</span>
-                        </div>
-                    </div>
-                    <div class="settings-content">
-                    <div class="tab-content" id="monitor">
-                        <h3>· Color Settings</h3>
-                        <div class="setting-item">
-                            <span class="setting-label">Mode</span>
-                            <span class="setting-value">RTS</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Gamma</span>
-                            <span class="setting-value">Gamma 1</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">AMD FreeSync</span>
-                            <span class="setting-value">On</span>
-                        </div>
-
-                        <h3>· Picture</h3>
-                        <div class="setting-item">
-                            <span class="setting-label">DyAc+</span>
-                            <span class="setting-value">Premium</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Brightness</span>
-                            <span class="setting-value">60</span>
-                        </div>
-                        <div class="setting-item">
-                            <span class="setting-label">Contrast</span>
-                            <span class="setting-value">50</span>
-                    </div>
-                    </div>
+                    <h3 class="panel__title">Map</h3>
+                    <dl class="settings">
+                        <div><dt>Rotate</dt><dd>Fixed</dd></div>
+                        <div><dt>Fixed Orientation</dt><dd>Based On Side</dd></div>
+                        <div><dt>Keep Player Centered</dt><dd>Off</dd></div>
+                        <div><dt>Minimap Size</dt><dd>1</dd></div>
+                        <div><dt>Minimap Zoom</dt><dd>0.9</dd></div>
+                        <div><dt>Minimap Vision Cones</dt><dd>On</dd></div>
+                        <div><dt>Map Region Names</dt><dd>Always</dd></div>
+                    </dl>
                 </div>
-            </div></section>
+
+                <div class="panel" role="tabpanel" id="panel-graphics" aria-labelledby="tab-graphics" tabindex="0">
+                    <h3 class="panel__title">Display</h3>
+                    <dl class="settings">
+                        <div><dt>Resolution</dt><dd>1920×1080</dd></div>
+                        <div><dt>Display Mode</dt><dd>Windowed Fullscreen</dd></div>
+                        <div><dt>Aspect Ratio</dt><dd>16:9</dd></div>
+                        <div><dt>Aspect Ratio Method</dt><dd>Letterbox</dd></div>
+                        <div><dt>Enemy Highlight Color</dt><dd>Red</dd></div>
+                    </dl>
+
+                    <h3 class="panel__title">Performance</h3>
+                    <dl class="settings">
+                        <div><dt>Multithreaded Rendering</dt><dd>On</dd></div>
+                        <div><dt>Material Quality</dt><dd>Med</dd></div>
+                        <div><dt>Texture Quality</dt><dd>Med</dd></div>
+                        <div><dt>Detail Quality</dt><dd>Med</dd></div>
+                        <div><dt>UI Quality</dt><dd>Med</dd></div>
+                        <div><dt>Vignette</dt><dd>Off</dd></div>
+                        <div><dt>VSync</dt><dd>Off</dd></div>
+                        <div><dt>NVIDIA Reflex Low Latency</dt><dd>On + Boost</dd></div>
+                    </dl>
+
+                    <h3 class="panel__title">Quality</h3>
+                    <dl class="settings">
+                        <div><dt>Anti-Aliasing</dt><dd>None</dd></div>
+                        <div><dt>Anisotropic Filtering</dt><dd>4x</dd></div>
+                        <div><dt>Improve Clarity</dt><dd>Off</dd></div>
+                        <div><dt>Experimental Sharpening</dt><dd>Off</dd></div>
+                        <div><dt>Bloom</dt><dd>On</dd></div>
+                        <div><dt>Distortion</dt><dd>On</dd></div>
+                        <div><dt>Cast Shadows</dt><dd>Off</dd></div>
+                    </dl>
+                </div>
+
+                <div class="panel" role="tabpanel" id="panel-monitor" aria-labelledby="tab-monitor" tabindex="0">
+                    <h3 class="panel__title">Color Settings</h3>
+                    <dl class="settings">
+                        <div><dt>Mode</dt><dd>RTS</dd></div>
+                        <div><dt>Gamma</dt><dd>Gamma 1</dd></div>
+                        <div><dt>AMD FreeSync</dt><dd>On</dd></div>
+                    </dl>
+
+                    <h3 class="panel__title">Picture</h3>
+                    <dl class="settings">
+                        <div><dt>DyAc+</dt><dd>Premium</dd></div>
+                        <div><dt>Brightness</dt><dd>60</dd></div>
+                        <div><dt>Contrast</dt><dd>50</dd></div>
+                    </dl>
+                </div>
+            </section>
         </main>
 
-        <footer>
-            <img src="images\Exa.png" alt="EXA" width="20%" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" style="cursor: pointer;">
+        <footer class="footer">
+            <a class="footer__top" href="#inicio" aria-label="Volver arriba">
+                <img src="images/Exa.png" alt="" width="573" height="253" loading="lazy">
+            </a>
+            <p class="footer__copy">© <span id="year">2026</span> Exánime</p>
         </footer>
     </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabContents = document.querySelectorAll('.tab-content');
-
-    tabButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const targetTab = this.getAttribute('data-tab');
-
-            tabButtons.forEach(btn => btn.classList.remove('active'));
-            tabContents.forEach(content => content.classList.remove('active'));
-
-            this.classList.add('active');
-            document.getElementById(targetTab).classList.add('active');
-        });
-    });
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-});
-</script>
-
-</body></html>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
