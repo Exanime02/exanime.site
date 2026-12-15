@@ -132,9 +132,47 @@
         });
     };
 
-    const scrollToTarget = (target) => {
-        const top = target.getBoundingClientRect().top + window.scrollY - navOffset();
-        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    // Desplazamiento animado con easing y duración propia (se cancela si el usuario hace scroll)
+    let scrollAnim = null;
+    const cancelScrollAnim = () => {
+        if (!scrollAnim) return;
+        cancelAnimationFrame(scrollAnim);
+        scrollAnim = null;
+        lockedId = null;
+        lastY = window.scrollY;
+    };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) =>
+        window.addEventListener(ev, cancelScrollAnim, { passive: true }));
+
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const animateScrollTo = (to, duration, done) => {
+        cancelScrollAnim();
+        const from = window.scrollY;
+        const start = performance.now();
+        const step = (now) => {
+            const t = Math.min(1, (now - start) / duration);
+            window.scrollTo({ top: from + (to - from) * easeInOutCubic(t), behavior: 'instant' });
+            if (t < 1) {
+                scrollAnim = requestAnimationFrame(step);
+            } else {
+                scrollAnim = null;
+                if (done) done();
+            }
+        };
+        scrollAnim = requestAnimationFrame(step);
+    };
+
+    const scrollToTarget = (target, duration, done) => {
+        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset());
+        if (reduceMotion.matches) {
+            window.scrollTo({ top, behavior: 'instant' });
+            if (done) done();
+        } else if (duration) {
+            animateScrollTo(top, duration, done);
+        } else {
+            window.scrollTo({ top, behavior: 'smooth' });
+        }
     };
 
     // Durante un desplazamiento por clic se fija la sección elegida
@@ -147,18 +185,22 @@
             const target = id ? document.getElementById(id) : null;
             if (!target) return;
             e.preventDefault();
-            scrollToTarget(target);
+
+            // El logo del footer sube más despacio
+            const duration = link.classList.contains('footer__top') ? 1100 : 0;
+            const release = () => {
+                lockedId = null;
+                lastY = window.scrollY;
+                updateActive();
+            };
 
             if (sections.includes(target)) {
                 lockedId = id;
                 setActive(id);
                 clearTimeout(lockTimer);
-                lockTimer = setTimeout(() => {
-                    lockedId = null;
-                    lastY = window.scrollY;
-                    updateActive();
-                }, 900);
+                if (!duration) lockTimer = setTimeout(release, 900);
             }
+            scrollToTarget(target, duration, duration ? release : null);
 
             try {
                 history.replaceState(null, '', '#' + id);
@@ -228,7 +270,7 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     window.addEventListener('scrollend', () => {
-        if (!lockedId) return;
+        if (!lockedId || scrollAnim) return;
         lockedId = null;
         lastY = window.scrollY;
         updateActive();
