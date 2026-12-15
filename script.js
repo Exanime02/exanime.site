@@ -283,71 +283,117 @@
         if (initial) window.addEventListener('load', () => scrollToTarget(initial), { once: true });
     }
 
-    /* ---------- Aviso "En directo" en Twitch ----------
-       Usa DecAPI (público, sin claves). Si falla o no responde, no se muestra nada. */
-    const twitchLink = document.querySelector('.link--twitch');
-    const TWITCH_USER = 'exanime02';
-    const LIVE_CACHE_KEY = 'exanime-twitch-live';
+    /* ---------- Aviso "En directo" (Twitch y YouTube) ----------
+       Si algo falla (sin conexión, bloqueado, sin clave...) simplemente no se muestra nada. */
     const LIVE_CACHE_MS = 2 * 60 * 1000;
 
-    const showLive = (isLive) => {
-        if (!twitchLink) return;
-        twitchLink.classList.toggle('link--live', isLive);
-        let badge = twitchLink.querySelector('.live-badge');
+    // Clave de la YouTube Data API v3. Es pública por diseño: restríngela en Google Cloud
+    // a "Sitios web: exanime.site/*" y a la API "YouTube Data API v3". Vacía = YouTube desactivado.
+    const YOUTUBE_API_KEY = '';
+    const YOUTUBE_HANDLE = 'exanime02';
+    const TWITCH_USER = 'exanime02';
+
+    const showLive = (link, name, isLive) => {
+        if (!link) return;
+        link.classList.toggle('link--live', isLive);
+        let badge = link.querySelector('.live-badge');
         if (isLive && !badge) {
             badge = document.createElement('span');
             badge.className = 'live-badge';
             badge.innerHTML = '<span class="live-badge__dot" aria-hidden="true"></span>En directo';
-            twitchLink.appendChild(badge);
-            twitchLink.setAttribute('aria-label', 'Twitch, en directo ahora');
+            link.appendChild(badge);
+            link.setAttribute('aria-label', name + ', en directo ahora');
         } else if (!isLive && badge) {
             badge.remove();
-            twitchLink.removeAttribute('aria-label');
+            link.removeAttribute('aria-label');
         }
     };
 
-    const readCache = () => {
-        try {
-            const c = JSON.parse(sessionStorage.getItem(LIVE_CACHE_KEY));
-            return c && Date.now() - c.t < LIVE_CACHE_MS ? c.live : null;
-        } catch (err) {
-            return null;
-        }
+    const storage = {
+        get(store, key, maxAge) {
+            try {
+                const c = JSON.parse(store.getItem(key));
+                return c && (!maxAge || Date.now() - c.t < maxAge) ? c.v : null;
+            } catch (err) {
+                return null;
+            }
+        },
+        set(store, key, v) {
+            try {
+                store.setItem(key, JSON.stringify({ v, t: Date.now() }));
+            } catch (err) {
+                /* almacenamiento no disponible */
+            }
+        },
     };
 
-    const writeCache = (live) => {
-        try {
-            sessionStorage.setItem(LIVE_CACHE_KEY, JSON.stringify({ live, t: Date.now() }));
-        } catch (err) {
-            /* almacenamiento no disponible */
-        }
-    };
-
-    const checkLive = async () => {
-        if (!twitchLink || !window.fetch) return;
-        const cached = readCache();
-        if (cached !== null) {
-            showLive(cached);
-            return;
-        }
+    const fetchWithTimeout = async (url, ms = 6000) => {
         const ctrl = 'AbortController' in window ? new AbortController() : null;
-        const timer = ctrl && setTimeout(() => ctrl.abort(), 6000);
+        const timer = ctrl && setTimeout(() => ctrl.abort(), ms);
         try {
-            const res = await fetch('https://decapi.me/twitch/uptime/' + TWITCH_USER, {
-                signal: ctrl ? ctrl.signal : undefined,
-                cache: 'no-store',
-            });
-            if (!res.ok) return;
-            const text = (await res.text()).trim();
-            // En directo devuelve el tiempo, p. ej. "1 hour, 5 minutes"; si no, "... is offline"
-            const live = /\b\d+\s+(second|minute|hour|day)s?\b/i.test(text) && !/offline/i.test(text);
-            writeCache(live);
-            showLive(live);
-        } catch (err) {
-            /* sin conexión, bloqueado o CORS: no mostramos nada */
+            return await fetch(url, { signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' });
         } finally {
             if (timer) clearTimeout(timer);
         }
+    };
+
+    // Twitch: DecAPI (público, sin claves, permite CORS).
+    // En directo devuelve el tiempo ("1 hour, 5 minutes"); si no, "exanime02 is offline".
+    const isTwitchLive = async () => {
+        const res = await fetchWithTimeout('https://decapi.me/twitch/uptime/' + TWITCH_USER);
+        if (!res.ok) throw new Error('twitch');
+        const text = (await res.text()).trim();
+        return /\b\d+\s+(second|minute|hour|day)s?\b/i.test(text) && !/offline|error/i.test(text);
+    };
+
+    // YouTube: Data API v3 con la clave restringida. Gasta ~2 unidades por comprobación
+    // (la cuota gratuita es de 10.000 al día) y se guarda 2 minutos por visitante.
+    const isYouTubeLive = async () => {
+        const api = 'https://www.googleapis.com/youtube/v3/';
+        let uploads = storage.get(localStorage, 'exanime-yt-uploads');
+        if (!uploads) {
+            const res = await fetchWithTimeout(api + 'channels?part=contentDetails&forHandle=' +
+                encodeURIComponent(YOUTUBE_HANDLE) + '&key=' + YOUTUBE_API_KEY);
+            if (!res.ok) throw new Error('yt-channel');
+            const data = await res.json();
+            uploads = data.items && data.items[0] && data.items[0].contentDetails.relatedPlaylists.uploads;
+            if (!uploads) throw new Error('yt-channel');
+            storage.set(localStorage, 'exanime-yt-uploads', uploads);
+        }
+        const list = await fetchWithTimeout(api + 'playlistItems?part=contentDetails&maxResults=5&playlistId=' +
+            uploads + '&key=' + YOUTUBE_API_KEY);
+        if (!list.ok) throw new Error('yt-list');
+        const ids = ((await list.json()).items || []).map((i) => i.contentDetails.videoId);
+        if (!ids.length) return false;
+        const vids = await fetchWithTimeout(api + 'videos?part=snippet&id=' + ids.join(',') +
+            '&key=' + YOUTUBE_API_KEY);
+        if (!vids.ok) throw new Error('yt-videos');
+        return ((await vids.json()).items || []).some((v) => v.snippet.liveBroadcastContent === 'live');
+    };
+
+    const liveChecks = [
+        { name: 'Twitch', link: document.querySelector('.link--twitch'), check: isTwitchLive, enabled: true },
+        { name: 'YouTube', link: document.querySelector('.link--youtube'), check: isYouTubeLive, enabled: !!YOUTUBE_API_KEY },
+    ];
+
+    const checkLive = () => {
+        if (!window.fetch) return;
+        liveChecks.forEach(async ({ name, link, check, enabled }) => {
+            if (!link || !enabled) return;
+            const key = 'exanime-live-' + name.toLowerCase();
+            const cached = storage.get(sessionStorage, key, LIVE_CACHE_MS);
+            if (cached !== null) {
+                showLive(link, name, cached);
+                return;
+            }
+            try {
+                const live = await check();
+                storage.set(sessionStorage, key, live);
+                showLive(link, name, live);
+            } catch (err) {
+                /* no mostramos nada */
+            }
+        });
     };
 
     checkLive();
