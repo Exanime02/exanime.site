@@ -283,6 +283,76 @@
         if (initial) window.addEventListener('load', () => scrollToTarget(initial), { once: true });
     }
 
+    /* ---------- Aviso "En directo" en Twitch ----------
+       Usa DecAPI (público, sin claves). Si falla o no responde, no se muestra nada. */
+    const twitchLink = document.querySelector('.link--twitch');
+    const TWITCH_USER = 'exanime02';
+    const LIVE_CACHE_KEY = 'exanime-twitch-live';
+    const LIVE_CACHE_MS = 2 * 60 * 1000;
+
+    const showLive = (isLive) => {
+        if (!twitchLink) return;
+        twitchLink.classList.toggle('link--live', isLive);
+        let badge = twitchLink.querySelector('.live-badge');
+        if (isLive && !badge) {
+            badge = document.createElement('span');
+            badge.className = 'live-badge';
+            badge.innerHTML = '<span class="live-badge__dot" aria-hidden="true"></span>En directo';
+            twitchLink.appendChild(badge);
+            twitchLink.setAttribute('aria-label', 'Twitch, en directo ahora');
+        } else if (!isLive && badge) {
+            badge.remove();
+            twitchLink.removeAttribute('aria-label');
+        }
+    };
+
+    const readCache = () => {
+        try {
+            const c = JSON.parse(sessionStorage.getItem(LIVE_CACHE_KEY));
+            return c && Date.now() - c.t < LIVE_CACHE_MS ? c.live : null;
+        } catch (err) {
+            return null;
+        }
+    };
+
+    const writeCache = (live) => {
+        try {
+            sessionStorage.setItem(LIVE_CACHE_KEY, JSON.stringify({ live, t: Date.now() }));
+        } catch (err) {
+            /* almacenamiento no disponible */
+        }
+    };
+
+    const checkLive = async () => {
+        if (!twitchLink || !window.fetch) return;
+        const cached = readCache();
+        if (cached !== null) {
+            showLive(cached);
+            return;
+        }
+        const ctrl = 'AbortController' in window ? new AbortController() : null;
+        const timer = ctrl && setTimeout(() => ctrl.abort(), 6000);
+        try {
+            const res = await fetch('https://decapi.me/twitch/uptime/' + TWITCH_USER, {
+                signal: ctrl ? ctrl.signal : undefined,
+                cache: 'no-store',
+            });
+            if (!res.ok) return;
+            const text = (await res.text()).trim();
+            // En directo devuelve el tiempo, p. ej. "1 hour, 5 minutes"; si no, "... is offline"
+            const live = /\b\d+\s+(second|minute|hour|day)s?\b/i.test(text) && !/offline/i.test(text);
+            writeCache(live);
+            showLive(live);
+        } catch (err) {
+            /* sin conexión, bloqueado o CORS: no mostramos nada */
+        } finally {
+            if (timer) clearTimeout(timer);
+        }
+    };
+
+    checkLive();
+    setInterval(() => { if (!document.hidden) checkLive(); }, LIVE_CACHE_MS + 1000);
+
     /* ---------- Año del footer ---------- */
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
