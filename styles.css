@@ -9,8 +9,9 @@
     --border: #2a2a36;
     --text: #f2f2f5;
     --muted: #a3a3b2;
-    --accent: #ff4655;
-    --accent-soft: rgba(255, 70, 85, 0.14);
+    --accent: #1d4ed8;
+    --accent-text: #8ab0ff;
+    --accent-soft: rgba(29, 78, 216, 0.14);
     --radius: 16px;
     --radius-sm: 10px;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -51,7 +52,7 @@ body {
     line-height: 1.5;
     color: var(--text);
     background:
-        radial-gradient(1200px 600px at 50% -10%, rgba(255, 70, 85, 0.12), transparent 60%),
+        radial-gradient(1200px 600px at 50% -10%, rgba(29, 78, 216, 0.16), transparent 60%),
         var(--bg);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
@@ -119,7 +120,7 @@ a {
 
 .hero__banner {
     aspect-ratio: 3 / 1;
-    background: #1a0a0d;
+    background: #0a0f1f;
 }
 
 .hero__banner img {
@@ -257,7 +258,7 @@ a {
     gap: 1.25rem;
     padding: 1rem 1.25rem;
     text-decoration: none;
-    background: linear-gradient(135deg, rgba(255, 70, 85, 0.18), rgba(120, 60, 200, 0.12));
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(120, 60, 200, 0.12));
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     transition: transform 0.2s, border-color 0.2s;
@@ -296,7 +297,7 @@ a {
 .rank__meta {
     margin-top: 0.2rem;
     font-size: 0.875rem;
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 /* ---------- Links ---------- */
@@ -383,8 +384,8 @@ a {
 }
 
 .setup dd a:hover {
-    color: var(--accent);
-    text-decoration-color: var(--accent);
+    color: var(--accent-text);
+    text-decoration-color: var(--accent-text);
 }
 
 /* ---------- Tabs ---------- */
@@ -443,7 +444,7 @@ a {
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 /* ---------- Settings list ---------- */
